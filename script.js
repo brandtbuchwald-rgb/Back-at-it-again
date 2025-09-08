@@ -4,12 +4,12 @@ const canvas = document.getElementById("infographic");
 const ctx = canvas.getContext("2d");
 
 buildBtn.addEventListener("click", () => {
-  // Example base values (later we’ll make inputs)
-  const atk = 550;
-  const def = 550;
-  const crit = 35;
-  const atkspd = 12;
-  const eva = 16;
+  // Pull values from inputs
+  const atk = document.getElementById("atk").value || 550;
+  const def = document.getElementById("def").value || 550;
+  const crit = document.getElementById("crit").value || 10;
+  const atkspd = document.getElementById("atkspd").value || 5;
+  const eva = document.getElementById("eva").value || 5;
 
   canvas.width = 450;
   canvas.height = 600;
@@ -51,5 +51,10 @@ buildBtn.addEventListener("click", () => {
 });
 
 resetBtn.addEventListener("click", () => {
+  document.getElementById("atk").value = 550;
+  document.getElementById("def").value = 550;
+  document.getElementById("crit").value = 10;
+  document.getElementById("atkspd").value = 5;
+  document.getElementById("eva").value = 5;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 });
